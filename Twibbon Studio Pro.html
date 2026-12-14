@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Twibbon Studio Pro</title>
+<meta name="claude:search" content="Twibbon Studio Pro adalah editor Twibbon online. Pilih template atau unggah desain Twibbon sendiri, tambahkan foto, background foto dihapus otomatis, atur posisi, lalu unduh HD hingga 4K. Tampilan glassmorphism biru-ungu, bisa membuat link berbagi. Mirip Twibbonize.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style data-k>
+:root{--b1:#eef2ff;--b2:#f5f3ff;--tx:#1e1b4b;--mu:#64748b;--gl:rgba(255,255,255,.7);--bd:rgba(255,255,255,.9);--ac:#4f46e5;--ac2:#7c3aed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b1:#0f172a;--b2:#1e1b4b;--tx:#eef2ff;--mu:#94a3b8;--gl:rgba(30,41,59,.65);--bd:rgba(255,255,255,.12)}}
+:root[data-theme=dark]{--b1:#0f172a;--b2:#1e1b4b;--tx:#eef2ff;--mu:#94a3b8;--gl:rgba(30,41,59,.65);--bd:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--b1),var(--b2)) fixed}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0}h2{font-size:17px;margin:22px 0 10px}p{color:var(--mu);margin:4px 0}
+.glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;padding:16px;backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(79,70,229,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;font:600 14px inherit;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));cursor:pointer;transition:.2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,.35)}.btn.g{background:var(--gl);color:var(--tx);border:1px solid var(--bd)}.btn.w{background:#16a34a}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.th{padding:6px;border-radius:16px;border:1px solid var(--bd);background:var(--gl);cursor:pointer;color:var(--tx);font:600 12px inherit;transition:.2s}.th:hover{transform:scale(1.04)}
+.th img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:repeating-conic-gradient(#cbd5e1 0 25%,#f8fafc 0 50%) 0 0/16px 16px}
+#ed{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:820px){#ed{grid-template-columns:1.2fr 1fr}}
+.stage{background:repeating-conic-gradient(#cbd5e1 0 25%,#f8fafc 0 50%) 0 0/20px 20px;border-radius:16px;overflow:hidden;line-height:0}
+canvas#cv{width:100%;height:auto;touch-action:none;cursor:grab}
+label.f{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--ac)}input[type=text],select,input[type=color]{width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:inherit}
+input[type=color]{padding:2px;height:40px}.ck{display:flex;gap:8px;align-items:center;margin:8px 0}
+#st{font-size:13px;color:var(--ac);min-height:18px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#1e1b4b;color:#fff;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;z-index:9;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:#dc2626}
+.hero{text-align:center;padding:20px 0}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,rgba(99,102,241,.35),transparent 40%),radial-gradient(circle at 85% 30%,rgba(168,85,247,.3),transparent 40%),radial-gradient(circle at 40% 90%,rgba(56,189,248,.3),transparent 45%)}
+.glass,header,.th{background:var(--gl);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--bd);box-shadow:0 10px 40px rgba(79,70,229,.15),inset 0 1px 0 rgba(255,255,255,.6)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:14px;padding:5px;border-radius:16px;background:rgba(99,102,241,.12)}
+.tab{border:0;border-radius:12px;padding:10px 4px;font:700 13px system-ui;color:var(--mu);background:transparent;cursor:pointer;transition:.2s}.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.4)}
+.pane{animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+label.f{font-size:13px;font-weight:600;color:var(--tx);opacity:.85}.btn{min-height:46px}.pane>p{font-size:13px;line-height:1.5}
+@media(min-width:820px){#ed>.glass{position:sticky;top:70px;align-self:start}}
+</style></head><body>
+<header><span class="logo">✨ Twibbon Studio Pro</span><button class="btn g" id="bh">Beranda</button></header>
+<main>
+<section id="vh">
+<div class="hero"><h1>Buat Twibbon dalam hitungan detik</h1><p>Tambahkan foto, background terhapus otomatis, unduh HD. Tanpa akun.</p></div>
+<div class="row"><button class="btn" id="bt">🎨 Gunakan Template Twibbon</button><label class="btn g">🖼️ Gunakan Twibbon Sendiri<input id="ft" type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div>
+<h2 id="tt">Template</h2><div class="grid" id="tp"></div>
+<h2 id="cmh" hidden>Twibbon Bersama</h2><div class="grid" id="cm"></div><div hidden><div id="sv"></div><p id="se"></p></div>
+</section>
+<section id="ed" hidden>
+<div><div class="stage"><canvas id="cv"></canvas></div><p>Geser foto dengan jari/mouse, cubit atau scroll untuk zoom.</p></div>
+<div class="glass">
+<div id="gb" class="glass" hidden style="margin-bottom:10px;padding:10px">👋 Kamu membuka Twibbon: <b id="gt"></b>. Pilih foto lalu unduh hasilnya.</div>
+<div class="tabs"><button class="tab on" data-t="1">🎨 Twibbon</button><button class="tab" data-t="2">📷 Foto</button><button class="tab" data-t="3">🎛️ Atur</button><button class="tab" data-t="4">⬇️ Unduh</button></div>
+<div class="pane" data-p="1"><p><b>Latar Twibbon belum transparan?</b> Hapus latarnya di sini supaya foto muncul di belakang desain. Desain, teks, dan logo tetap utuh.</p>
+<button class="btn" id="wa1" style="width:100%;margin-top:8px">✨ Hapus Latar Otomatis (dari tepi)</button>
+<button class="btn g" id="wp" style="width:100%;margin-top:8px">🎯 Pilih Warna yang Dihapus</button>
+<div class="ck"><input type="checkbox" id="wg"><label for="wg">Hapus semua area warna serupa (bukan hanya yang terhubung)</label></div>
+<label class="f">Toleransi warna (naikkan jika masih ada sisa)</label><input type="range" id="wt" min="5" max="120" value="40">
+<label class="f">Haluskan tepi</label><input type="range" id="wf" min="0" max="4" step=".5" value="1">
+<div class="row" style="margin-top:10px"><button class="btn g" id="wu">↩ Urungkan</button><button class="btn g" id="wo">♻ Twibbon Asli</button></div></div>
+<div class="pane" data-p="2" hidden><label class="btn" style="width:100%">📷 Pilih / Ganti Foto<input id="fp" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+<div id="st"></div>
+</div>
+<div class="pane" data-p="3" hidden><label class="f">Zoom</label><input type="range" id="zm" min=".2" max="6" step=".01" value="1">
+<label class="f">Rotasi</label><input type="range" id="rt" min="-180" max="180" step="1" value="0">
+<div class="row" style="margin-top:8px"><button class="btn g" id="fl">↔ Balik</button><button class="btn g" id="rs">↺ Reset</button></div>
+<div class="ck"><input type="checkbox" id="fr"><label for="fr">Foto di depan desain (untuk Twibbon tanpa area transparan)</label></div>
+<div class="row"><div><label class="f">Latar area foto</label><select id="bm"><option value="t">Transparan</option><option value="c">Warna</option></select></div><div><label class="f">Warna</label><input type="color" id="bc" value="#e0e7ff"></div></div>
+</div><div class="pane" data-p="4" hidden><div class="row"><div><label class="f">Format</label><select id="fm"><option value="png">PNG (transparan)</option><option value="jpg">JPG</option></select></div><div><label class="f">Kualitas</label><select id="rz"><option value="0">Asli (min. 1080)</option><option value="1080">HD 1080</option><option value="2048">2K</option><option value="4096">4K</option></select></div></div>
+<button class="btn" id="dl" style="width:100%;margin-top:12px">⬇️ Unduh Hasil HD</button>
+<div id="mk"><h2>Bagikan lewat link</h2><input type="text" id="ttl" placeholder="Judul Twibbon" maxlength="40">
+<div class="row" style="margin-top:8px"><button class="btn g" id="lk">🔗 Buat Link</button></div>
+<div id="lb" hidden><input type="text" id="lu" readonly style="margin-top:8px"><div class="row" style="margin-top:8px"><button class="btn g" id="cp">Copy Link</button><button class="btn w" id="wa">Share WhatsApp</button></div><p>Siapa pun yang membuka link ini bisa memakai Twibbon tanpa akun. Pastikan halaman sudah dibagikan lewat tombol Share di atas.</p></div></div>
+</div></div></section></main><div id="toast"></div>
+<script id="tdata" type="application/json" data-k>[]</script>
+<script data-k>
+const PRIS=document.documentElement.cloneNode(true);const $=s=>document.querySelector(s),CDN='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function T(m,e){const t=$('#toast');t.textContent=m;t.className='show'+(e?' err':'');clearTimeout(T.h);T.h=setTimeout(()=>t.className='',4000)}
+let tw=null,cut=null,src=null,seg=null,st={x:.5,y:.5,s:1,r:0,f:1},busy=false,pv=$('#cv'),px=pv.getContext('2d'),raf=0;
+const okT=f=>/^image\/(png|jpe?g|webp)$/.test(f.type);
+const loadS=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('x'));i.src=s});
+const loadF=async f=>{const u=URL.createObjectURL(f);try{return await loadS(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}};
+const store=()=>{try{return JSON.parse(localStorage.tsp||'{}')}catch(e){return{}}};
+function mkTpl(a,b,sq,txt){const S=2048,c=cv(S,S),x=c.getContext('2d');x.scale(S/1080,S/1080);const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1080);
+const sh=()=>{x.beginPath();sq?x.roundRect(90,90,900,780,60):x.arc(540,500,400,0,7)};
+x.globalCompositeOperation='destination-out';sh();x.fill();x.globalCompositeOperation='source-over';x.strokeStyle='#fff';x.lineWidth=12;sh();x.stroke();
+x.fillStyle='#fff';x.font='bold 84px system-ui,sans-serif';x.textAlign='center';x.fillText(txt,540,985);return c}
+const TPL=[['#2563eb','#7c3aed',0,'#SAYAHADIR'],['#7c3aed','#ec4899',1,'SELAMAT!'],['#0ea5e9','#1e3a8a',0,'PROUD OF YOU'],['#6366f1','#22d3ee',1,'JOIN US']];
+function thumb(c,n,fn){const b=document.createElement('button');b.className='th';const i=new Image();i.src=c.toDataURL?c.toDataURL('image/png'):c;i.style.cssText='';b.append(i,n);b.onclick=fn;return b}
+function show(ed){$('#vh').hidden=ed;$('#ed').hidden=!ed;scrollTo(0,0)}
+function home(){tw=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);show(false);list()}
+function list(){const s=store(),k=Object.keys(s),g=$('#sv');g.innerHTML='';$('#se').hidden=k.length>0;k.forEach(id=>{const b=document.createElement('button');b.className='th';const i=new Image();i.src=s[id].d;b.append(i,s[id].t);b.onclick=async()=>{setTw(await loadS(s[id].d),s[id].t)};g.append(b)})}
+function setTw(img,title,guest){cut=src=null;$('#st').textContent='';const m=Math.min(1,4096/Math.max(img.width,img.height)),c=cv(Math.round(img.width*m),Math.round(img.height*m));c.getContext('2d').drawImage(img,0,0,c.width,c.height);tw=tw0=c;tws=null;pick=false;pv.style.cursor='grab';
+const q=cv(48,Math.max(1,Math.round(48*c.height/c.width))),x=q.getContext('2d');x.drawImage(c,0,0,q.width,q.height);const d=x.getImageData(0,0,q.width,q.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]<128)n++;
+const hole=n/(d.length/4)>.01;$('#fr').checked=false;document.querySelector('.tab[data-t="1"]').hidden=!!guest;tab(guest||hole?2:1);
+pv.width=Math.min(c.width,900);pv.height=Math.round(pv.width*c.height/c.width);$('#ttl').value=title||'';$('#gb').hidden=!guest;$('#mk').hidden=false;$('#ttl').hidden=$('#lk').hidden=!!guest;$('#gt').textContent=title||'';$('#lb').hidden=true;
+show(true);if(!hole)T('Area foto belum ditemukan karena latar Twibbon belum transparan. Hapus latarnya di tab Twibbon.');reset();}
+function reset(){st={x:.5,y:.5,s:1,r:0,f:1};sync();draw()}
+function sync(){$('#zm').value=st.s;$('#rt').value=st.r}
+function drawPh(x,W,H){if(!cut)return;const b=Math.max(W/cut.width,H/cut.height)*st.s;x.save();x.translate(st.x*W,st.y*H);x.rotate(st.r*Math.PI/180);x.scale(b*st.f,b);x.drawImage(cut,-cut.width/2,-cut.height/2);x.restore()}
+function paint(x,W,H,bgf){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.clearRect(0,0,W,H);const fr=$('#fr').checked;if(bgf){x.fillStyle=bgf;x.fillRect(0,0,W,H)}else if($('#bm').value=='c'){x.fillStyle=$('#bc').value;x.fillRect(0,0,W,H)}if(!fr)drawPh(x,W,H);x.drawImage(tw,0,0,W,H);if(fr)drawPh(x,W,H)}
+function draw(){if(!tw)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>paint(px,pv.width,pv.height))}
+async function ai(s){if(!window.SelfieSegmentation)throw new Error('lib');try{if(!seg){seg=new SelfieSegmentation({locateFile:f=>CDN+f});seg.setOptions({modelSelection:0})}
+const r=await Promise.race([new Promise((ok,no)=>{seg.onResults(ok);seg.send({image:s}).catch(no)}),new Promise((_,no)=>setTimeout(()=>no(new Error('t')),30000))]);
+const o=cv(s.width,s.height),x=o.getContext('2d');const w=s.width,h=s.height;let m=cv(w,h),mx=m.getContext('2d');mx.drawImage(r.segmentationMask,0,0,w,h);const id=mx.getImageData(0,0,w,h),q=id.data;for(let i=3;i<q.length;i+=4){const t=Math.min(1,Math.max(0,(q[i]/255-.45)/.3));q[i]=t*t*(3-2*t)*255}mx.putImageData(id,0,0);
+const fe=+$('#fe').value;if(fe>0){const b=cv(w,h),bx=b.getContext('2d');bx.filter='blur('+fe+'px)';bx.drawImage(m,0,0);m=b}
+x.drawImage(m,0,0);x.globalCompositeOperation='source-in';x.drawImage(s,0,0);return o}catch(e){seg=null;throw e}}
+function flood(s,t){const w=s.width,h=s.height,o=cv(w,h),x=o.getContext('2d');x.drawImage(s,0,0);const d=x.getImageData(0,0,w,h),p=d.data;let r=0,g=0,b=0;[0,w-1,(h-1)*w,h*w-1].forEach(i=>{r+=p[i*4];g+=p[i*4+1];b+=p[i*4+2]});r/=4;g/=4;b/=4;
+const v=new Uint8Array(w*h),q=[],add=i=>{if(!v[i]&&Math.hypot(p[i*4]-r,p[i*4+1]-g,p[i*4+2]-b)<t){v[i]=1;q.push(i)}};
+for(let i=0;i<w;i++){add(i);add((h-1)*w+i)}for(let j=0;j<h;j++){add(j*w);add(j*w+w-1)}
+while(q.length){const i=q.pop(),X=i%w;if(X>0)add(i-1);if(X<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(h-1))add(i+w)}
+for(let i=0;i<w*h;i++)if(v[i])p[i*4+3]=0;x.putImageData(d,0,0);return o}
+async function proc(){if(!src||busy)return;cut=src;$('#st').textContent='✅ Foto siap. Geser dan atur posisinya di preview.';draw();return;busy=true;$('#st').textContent='⏳ Menghapus background…';await new Promise(r=>setTimeout(r,30));let c=null;
+if($('#mt').value=='ai'){try{c=await ai(src)}catch(e){T('Model AI tidak bisa dimuat di sini (perlu internet/akses CDN). Memakai mode warna latar.',1);$('#mt').value='col'}}
+if(!c){try{c=autoKey(src,+$('#tol').value)}catch(e){T('Proses gagal. Coba foto yang lebih kecil.',1);c=src}}
+cut=c;busy=false;$('#st').textContent='✅ Background dihapus. Atur posisi foto.';draw()}
+async function setPh(f){if(!f)return;if(!okT(f)){T('Format tidak didukung. Gunakan JPG, PNG, atau WEBP.',1);return}
+try{const i=await loadF(f),m=Math.min(1,2000/Math.max(i.width,i.height));src=cv(Math.round(i.width*m),Math.round(i.height*m));src.getContext('2d').drawImage(i,0,0,src.width,src.height);st={x:.5,y:.5,s:1,r:0,f:1};sync();await proc()}catch(e){T('Gagal membaca foto. File mungkin rusak.',1)}}
+$('#fp').onchange=e=>{setPh(e.target.files[0]);e.target.value=''};
+$('#ft').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!okT(f)){T('Format Twibbon tidak didukung. Gunakan PNG, JPG, atau WEBP.',1);return}try{setTw(await loadF(f),f.name.replace(/\.\w+$/,''))}catch(x){T('Gagal membaca desain Twibbon.',1)}};
+$('#bt').onclick=()=>$('#tt').scrollIntoView({behavior:'smooth'});$('#bh').onclick=home;
+
+['fr','bm','bc'].forEach(i=>$('#'+i).oninput=draw);
+$('#zm').oninput=e=>{st.s=+e.target.value;draw()};$('#rt').oninput=e=>{st.r=+e.target.value;draw()};
+$('#fl').onclick=()=>{st.f*=-1;draw()};$('#rs').onclick=reset;
+const P=new Map();let ld=0,ls=1;const dist=()=>{const a=[...P.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+pv.onpointerdown=e=>{if(pick&&tw){pickAt(e);return}pv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==2){ld=dist();ls=st.s}};
+pv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const r=pv.getBoundingClientRect();if(P.size==1){st.x+=(e.clientX-o[0])/r.width;st.y+=(e.clientY-o[1])/r.height}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==2&&ld)st.s=Math.min(6,Math.max(.2,ls*dist()/ld));sync();draw()};
+pv.onpointerup=pv.onpointercancel=e=>{P.delete(e.pointerId);ld=0};
+pv.onwheel=e=>{e.preventDefault();st.s=Math.min(6,Math.max(.2,st.s*(e.deltaY<0?1.06:.94)));sync();draw()};
+$('#dl').onclick=async()=>{if(!tw)return;if(!cut)T('Belum ada foto. Hasil hanya berisi desain Twibbon.');
+try{const fm=$('#fm').value,L=+$('#rz').value||Math.max(1080,Math.max(tw.width,tw.height)),k=L/Math.max(tw.width,tw.height),W=Math.round(tw.width*k),H=Math.round(tw.height*k),c=cv(W,H);paint(c.getContext('2d'),W,H,fm=='jpg'&&$('#bm').value=='t'?'#ffffff':null);
+const bl=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('b')),fm=='jpg'?'image/jpeg':'image/png',.95)),name='twibbon-'+W+'x'+H+'.'+fm;let d=null;try{d=await window.claude?.use('downloads')}catch(e){}
+if(d){await d.save({filename:name,data:bl});T('Hasil '+W+'×'+H+' siap diunduh.')}else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;a.click();T('Mengunduh '+W+'×'+H+'…')}}
+catch(e){if(e&&e.code==='declined')return;T('Gagal membuat file. Coba kualitas lebih rendah (memori HP terbatas).',1)}};
+$('#lk').onclick=()=>{if(!tw)return;const m=Math.min(1,1400/Math.max(tw.width,tw.height)),c=cv(Math.round(tw.width*m),Math.round(tw.height*m));c.getContext('2d').drawImage(tw,0,0,c.width,c.height);
+const id=Math.random().toString(36).slice(2,8),s=store();s[id]={t:$('#ttl').value||'Twibbon',d:c.toDataURL('image/png')};try{localStorage.tsp=JSON.stringify(s)}catch(e){T('Penyimpanan penuh atau diblokir. Hapus Twibbon lama dulu.',1);return}
+$('#lu').value=location.href.split('#')[0]+'#t-'+id;$('#lb').hidden=false;T('Link dibuat!')};
+$('#cp').onclick=async()=>{const u=$('#lu');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();document.execCommand('copy')}T('Link disalin.')};
+$('#wa').onclick=()=>{if(!window.open('https://wa.me/?text='+encodeURIComponent('Pasang Twibbon: '+$('#lu').value),'_blank'))T('Pop-up diblokir. Gunakan tombol Copy Link.',1)};
+async function route(){let L=null;try{L=localStorage.tlast;localStorage.removeItem('tlast')}catch(e){}if(L&&!location.hash){location.hash='t-'+L;return}
+const m=location.hash.match(/^#t-(\w+)$/);if(!m)return;const t=DATA.find(x=>x.id==m[1])||store()[m[1]];if(!t){T('Link Twibbon tidak ditemukan. Mungkin sudah dihapus.',1);return}
+try{setTw(await loadS(t.d),t.t,true);$('#lu').value=BASE+'#t-'+m[1];$('#lb').hidden=false}catch(e){T('Gagal membuka Twibbon.',1)}}
+TPL.forEach(t=>{const c=mkTpl(...t);$('#tp').append(thumb(c,t[3],()=>setTw(c,t[3])))});
+let tw0=null,tws=null,pick=false;
+const gp=(c,x,y)=>c.getContext('2d').getImageData(x,y,1,1).data;
+function cref(c,a){const w=c.width-1,h=c.height-1,l=[[0,0],[w,0],[0,h],[w,h]].map(q=>gp(c,q[0],q[1])).filter(d=>d[3]>a);return l.length?[0,1,2].map(k=>l.reduce((s,d)=>s+d[k],0)/l.length):null}
+function keyOut(s,seeds,ref,t,glob,fe){const m=Math.min(1,1400/Math.max(s.width,s.height)),w=Math.max(1,Math.round(s.width*m)),h=Math.max(1,Math.round(s.height*m)),n=w*h,sm=cv(w,h),sx=sm.getContext('2d');sx.drawImage(s,0,0,w,h);
+const p=sx.getImageData(0,0,w,h).data,[R,G,B]=ref,D=i=>p[i*4+3]<10?0:Math.hypot(p[i*4]-R,p[i*4+1]-G,p[i*4+2]-B),v=new Uint8Array(n);
+if(glob){for(let i=0;i<n;i++)if(D(i)<t)v[i]=1}else{const q=new Int32Array(n);let l=0;const add=i=>{if(!v[i]&&D(i)<t){v[i]=1;q[l++]=i}};
+if(seeds=='edge'){for(let i=0;i<w;i++){add(i);add((h-1)*w+i)}for(let j=0;j<h;j++){add(j*w);add(j*w+w-1)}}else add(Math.min(h-1,Math.floor(seeds[1]*h))*w+Math.min(w-1,Math.floor(seeds[0]*w)));
+while(l){const i=q[--l],X=i%w;if(X>0)add(i-1);if(X<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w)}}
+const md=sx.createImageData(w,h),a=md.data;for(let i=0;i<n;i++){let k=v[i]?0:1;if(!v[i]){const X=i%w;if((X>0&&v[i-1])||(X<w-1&&v[i+1])||(i>=w&&v[i-w])||(i<n-w&&v[i+w]))k=Math.min(1,Math.max(0,(D(i)-t)/(t*.6)))}a[i*4+3]=k*255}sx.putImageData(md,0,0);
+const o=cv(s.width,s.height),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0);x.globalCompositeOperation='destination-in';if(fe>0)x.filter='blur('+fe*s.width/w+'px)';x.drawImage(sm,0,0,s.width,s.height);return o}
+function autoKey(s,t){return keyOut(s,'edge',cref(s,0)||[255,255,255],t,false,+$('#fe').value)}
+function twApply(ref,seeds,glob){tws=tw;try{tw=keyOut(tw,seeds,ref,+$('#wt').value,glob,+$('#wf').value);draw();T('Latar dihapus. Periksa preview, atur toleransi lalu ulangi jika perlu.')}catch(e){tw=tws;T('Gagal menghapus latar Twibbon.',1)}}
+function pickAt(e){const r=pv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;if(fx<0||fx>1||fy<0||fy>1)return;const d=gp(tw,Math.min(tw.width-1,Math.floor(fx*tw.width)),Math.min(tw.height-1,Math.floor(fy*tw.height)));if(d[3]<10){T('Bagian itu sudah transparan.');return}twApply([d[0],d[1],d[2]],[fx,fy],$('#wg').checked)}
+$('#wa1').onclick=()=>{if(!tw)return;const r=cref(tw,200);if(!r){T('Tepi Twibbon sudah transparan. Gunakan Pilih Warna untuk bagian lain.');return}twApply(r,'edge',false)};
+$('#wp').onclick=()=>{pick=!pick;pv.style.cursor=pick?'crosshair':'grab';$('#wp').textContent=pick?'✅ Mode pilih aktif: ketuk preview':'🎯 Pilih Warna yang Dihapus';if(pick)T('Ketuk bagian Twibbon yang ingin dihapus.')};
+$('#wu').onclick=()=>{if(tws){tw=tws;tws=null;draw()}else T('Tidak ada yang diurungkan.')};
+$('#wo').onclick=()=>{if(tw0){tws=tw;tw=tw0;draw()}};
+function tab(n){document.querySelectorAll('.pane').forEach(p=>p.hidden=+p.dataset.p!==n);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.t===n));if(n!==1&&pick)$('#wp').click()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(+b.dataset.t));
+const BASE='https://claude.ai/artifact/NXNqKTmwa4kBTgaRd8Fq2R';let DATA=[];try{DATA=JSON.parse($('#tdata').textContent)||[]}catch(e){}
+DATA.forEach(t=>{const b=document.createElement('button');b.className='th';const i=new Image();i.src=t.d;b.append(i,t.t);b.onclick=()=>{location.hash='t-'+t.id};$('#cm').append(b)});$('#cmh').hidden=!DATA.length;
+$('#lk').onclick=async()=>{if(!tw)return;const m=Math.min(1,1400/Math.max(tw.width,tw.height)),c=cv(Math.round(tw.width*m),Math.round(tw.height*m));c.getContext('2d').drawImage(tw,0,0,c.width,c.height);
+const id=Math.random().toString(36).slice(2,8),nd=[...DATA,{id,t:$('#ttl').value.trim()||'Twibbon',d:c.toDataURL('image/png')}];
+if(JSON.stringify(nd).length>12e6){T('Ruang halaman penuh. Hapus Twibbon lama dulu.',1);return}
+let A=null;try{A=await window.claude?.use('artifact')}catch(e){}
+if(!A){T('Link bersama hanya aktif di halaman yang sudah dipublikasikan.',1);return}
+const doc=PRIS.cloneNode(true);doc.querySelectorAll('script:not([data-k]),style:not([data-k]),link:not([data-k])').forEach(n=>n.remove());doc.querySelector('#tdata').textContent=JSON.stringify(nd).replace(/</g,'\\u003c');
+try{T('Membuat link…');try{localStorage.tlast=id}catch(e){}await A.publish('<!DOCTYPE html>\n'+doc.outerHTML)}catch(e){try{localStorage.removeItem('tlast')}catch(x){}T(e&&(e.code=='not_granted'||e.code=='not_writer')?'Hanya pemilik halaman yang bisa membuat link baru.':'Gagal membuat link. Coba lagi.',1)}};
+list();route();onhashchange=route;
+</script></body></html>
